@@ -151,8 +151,8 @@
             <dd>
               {{
                 p.text(
-                  "Looking for internships and part-time work during my studies.",
-                  "Cerco tirocini e lavoro part-time durante gli studi."
+                  "Internships and part-time roles during my studies; full-time from June 2028.",
+                  "Tirocini e ruoli part-time durante gli studi; tempo pieno da giugno 2028."
                 )
               }}
             </dd>
@@ -255,24 +255,24 @@
               <li>
                 {{
                   p.text(
-                    "Separated request validation, orchestration and Q01 integrations behind a single MCP API entry point. Defined typed DTOs and Swagger contracts so clients could invoke platform operations without calling each underlying service directly.",
-                    "Separazione tra validazione delle richieste, orchestrazione e integrazioni Q01 dietro un unico punto di accesso API MCP. Definizione di DTO tipizzati e contratti Swagger per invocare le operazioni della piattaforma senza chiamare direttamente ogni servizio sottostante."
+                    "Architected a single MCP API entry point with a 3-layer controller–orchestrator–domain structure, isolating the Q01 services behind strict DTO validation and OpenAPI/Swagger contracts so clients never call each underlying service directly.",
+                    "Progettazione di un unico punto di accesso API MCP con architettura a 3 livelli (controller, orchestratore, dominio), che isola i servizi Q01 dietro validazione rigorosa dei DTO e contratti OpenAPI/Swagger, senza che i client chiamino direttamente ogni servizio sottostante."
                   )
                 }}
               </li>
               <li>
                 {{
                   p.text(
-                    "Implemented a metadata-driven registry routing 17 MCP operations in English and Italian, with weighted keyword scoring and Redis-backed session context.",
-                    "Implementazione di un registry basato su metadati per instradare 17 operazioni MCP in italiano e inglese, con punteggio ponderato delle parole chiave e contesto di sessione gestito con Redis."
+                    "Built a metadata-driven tool registry that deterministically routes 17 MCP operations in English and Italian for automated and AI-agent clients, with weighted keyword scoring (+1000 exact, +100 prefix) and Redis-backed session context.",
+                    "Realizzazione di un registry di strumenti basato su metadati che instrada in modo deterministico 17 operazioni MCP in italiano e inglese per client automatici e agenti AI, con punteggio ponderato delle parole chiave (+1000 esatta, +100 prefisso) e contesto di sessione gestito con Redis."
                   )
                 }}
               </li>
               <li>
                 {{
                   p.text(
-                    "Integrated authenticated Q01 DevOps APIs with explicit payload mapping and HTTP timeouts. Normalized success responses and handled application errors reported inside API responses, giving the orchestrator a consistent result contract.",
-                    "Integrazione delle API DevOps autenticate di Q01 con mapping esplicito dei payload e timeout HTTP. Normalizzazione delle risposte di successo e gestione degli errori applicativi contenuti nelle risposte API, per fornire all’orchestratore un contratto di risultato uniforme."
+                    "Integrated authenticated Q01 DevOps REST APIs with explicit payload mapping, 10-second request timeouts, normalized error handling and audit logging. Application errors reported inside API responses are handled, giving the orchestrator a consistent result contract.",
+                    "Integrazione delle API REST DevOps autenticate di Q01 con mapping esplicito dei payload, timeout di 10 secondi, gestione normalizzata degli errori e audit logging. Gli errori applicativi contenuti nelle risposte API sono gestiti, per fornire all’orchestratore un contratto di risultato uniforme."
                   )
                 }}
               </li>
@@ -316,8 +316,8 @@
             <p class="language-note">
               {{
                 p.text(
-                  "Italian · English C2 (Cambridge)",
-                  "Italiano · Inglese C2 (Cambridge)"
+                  "Italian (native) · English C2 (Cambridge)",
+                  "Italiano (madrelingua) · Inglese C2 (Cambridge)"
                 )
               }}
             </p>
@@ -325,13 +325,13 @@
           <div class="education-list">
             <div>
               <span class="education-type">{{
-                p.text("Expected June 2028", "Laurea prevista a giugno 2028")
+                p.text("2026 – Expected June 2028", "2026 – Laurea prevista a giugno 2028")
               }}</span>
               <h3>MSc · CSIT</h3>
               <p>Lodz University of Technology</p>
             </div>
             <div>
-              <span class="education-type">2026</span>
+              <span class="education-type">2021 – 2026</span>
               <h3>
                 {{
                   p.text(
@@ -342,6 +342,14 @@
               </h3>
               <p>
                 {{ p.text("University of Salerno", "Università di Salerno") }}
+              </p>
+              <p class="entry-context">
+                {{
+                  p.text(
+                    "Thesis: MCP-based server for controlled API orchestration in microservices architecture",
+                    "Tesi: server basato su MCP per l’orchestrazione controllata di API in architetture a microservizi"
+                  )
+                }}
               </p>
             </div>
           </div>
@@ -363,19 +371,19 @@
         <dl class="toolbox-properties">
           <div>
             <dt>{{ p.text("Services", "Servizi") }}</dt>
-            <dd>TypeScript, JavaScript, Node.js, NestJS, Express, Java, Python, REST, MCP</dd>
+            <dd>TypeScript, JavaScript, Node.js, NestJS, Express, Python, FastAPI, Pydantic, Java, REST, MCP, Microservices</dd>
           </div>
           <div>
             <dt>{{ p.text("Data", "Dati") }}</dt>
-            <dd>PostgreSQL, Prisma, SQLite, Redis, SQL</dd>
+            <dd>PostgreSQL, Prisma, SQLModel, SQLite, Redis, SQL</dd>
           </div>
           <div>
             <dt>{{ p.text("Environment", "Ambiente") }}</dt>
-            <dd>Docker, Docker Compose, Linux</dd>
+            <dd>Docker, Docker Compose, Red Hat OpenShift, Linux</dd>
           </div>
           <div>
             <dt>{{ p.text("Workflow", "Workflow") }}</dt>
-            <dd>Git, GitHub Actions, Vitest, Maven, Swagger / OpenAPI, JWT, Zod, class-validator</dd>
+            <dd>Git, GitHub Actions, Vitest, pytest, Maven, Swagger / OpenAPI, JWT, Zod, class-validator</dd>
           </div>
         </dl>
         <details class="learning-note">
@@ -387,8 +395,8 @@
           <p>
             {{
               p.text(
-                "Going deeper into API design, authentication and background processing. I’m also exploring how to deploy and operate backend services on AWS, with infrastructure as code, CI/CD, monitoring and tested rollback procedures.",
-                "Approfondimento della progettazione di API, dell’autenticazione e dell’elaborazione in background. Sto inoltre esplorando come distribuire e gestire servizi backend su AWS, con infrastruttura come codice, CI/CD, monitoraggio e procedure di rollback verificate."
+                "Going deeper into API design, authentication and background processing. I’ve completed the AWS Cloud Quest: Cloud Practitioner and AWS Knowledge: Cloud Essentials training badges, and I’m preparing for the AWS Solutions Architect – Associate exam, exploring how to deploy and operate backend services on AWS with infrastructure as code, CI/CD, monitoring and tested rollback procedures.",
+                "Approfondimento della progettazione di API, dell’autenticazione e dell’elaborazione in background. Ho completato i badge formativi AWS Cloud Quest: Cloud Practitioner e AWS Knowledge: Cloud Essentials e mi preparo all’esame AWS Solutions Architect – Associate, esplorando come distribuire e gestire servizi backend su AWS con infrastruttura come codice, CI/CD, monitoraggio e procedure di rollback verificate."
               )
             }}
           </p>
