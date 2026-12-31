@@ -21,3 +21,5 @@ public/apps/torcs-viz/torcs.mp4
 /.angular
 /out-tsc
 /docs
+# private CV sources and builds
+/docs/cv/
