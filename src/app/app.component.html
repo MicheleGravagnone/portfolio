@@ -199,11 +199,11 @@
           ><a
             href="#wildlife-monitoring"
             (click)="openProject()"
-            >Wildlife Monitor <app-icon name="arrow" /></a
+            >Trop – Wildlife Monitor <app-icon name="arrow" /></a
           ><span>{{
             p.text(
-              "A NestJS API for wildlife observations, with PostgreSQL, migrations and database-backed tests.",
-              "API NestJS per osservazioni della fauna, con PostgreSQL, migrazioni e test con database."
+              "An event-driven wildlife pipeline: NestJS API, RabbitMQ with dead-lettering, AI classification and a Terraform-managed Google Cloud deployment.",
+              "Pipeline a eventi per osservazioni della fauna: API NestJS, RabbitMQ con dead-letter queue, classificazione AI e deployment su Google Cloud gestito con Terraform."
             )
           }}</span>
         </div>
@@ -375,15 +375,15 @@
           </div>
           <div>
             <dt>{{ p.text("Data", "Dati") }}</dt>
-            <dd>PostgreSQL, Prisma, SQLModel, SQLite, Redis, SQL</dd>
+            <dd>PostgreSQL, Prisma, SQLModel, SQLite, Redis, RabbitMQ, SQL</dd>
           </div>
           <div>
             <dt>{{ p.text("Environment", "Ambiente") }}</dt>
-            <dd>Docker, Docker Compose, Red Hat OpenShift, Linux</dd>
+            <dd>Docker, Docker Compose, Terraform, Google Cloud (Compute Engine, Load Balancing, Secret Manager, Cloud Storage), Nginx, Red Hat OpenShift, Linux</dd>
           </div>
           <div>
             <dt>{{ p.text("Workflow", "Workflow") }}</dt>
-            <dd>Git, GitHub Actions, Vitest, pytest, Maven, Swagger / OpenAPI, JWT, Zod, class-validator</dd>
+            <dd>Git, GitHub Actions, Prometheus, Grafana, Loki, Vitest, pytest, Maven, Swagger / OpenAPI, JWT, Zod, class-validator</dd>
           </div>
         </dl>
         <details class="learning-note">
@@ -395,8 +395,8 @@
           <p>
             {{
               p.text(
-                "Going deeper into API design, authentication and background processing. I’ve completed the AWS Cloud Quest: Cloud Practitioner and AWS Knowledge: Cloud Essentials training badges, and I’m preparing for the AWS Solutions Architect – Associate exam, exploring how to deploy and operate backend services on AWS with infrastructure as code, CI/CD, monitoring and tested rollback procedures.",
-                "Approfondimento della progettazione di API, dell’autenticazione e dell’elaborazione in background. Ho completato i badge formativi AWS Cloud Quest: Cloud Practitioner e AWS Knowledge: Cloud Essentials e mi preparo all’esame AWS Solutions Architect – Associate, esplorando come distribuire e gestire servizi backend su AWS con infrastruttura come codice, CI/CD, monitoraggio e procedure di rollback verificate."
+                "Going deeper into API design, authentication and background processing. I’ve deployed Trop on Google Cloud with Terraform. I’ve completed the AWS Cloud Quest: Cloud Practitioner and AWS Knowledge: Cloud Essentials training badges, and I’m preparing for the AWS Solutions Architect – Associate exam, exploring how to deploy and operate backend services on AWS with infrastructure as code, CI/CD, monitoring and tested rollback procedures.",
+                "Approfondimento della progettazione di API, dell’autenticazione e dell’elaborazione in background. Ho distribuito Trop su Google Cloud con Terraform. Ho completato i badge formativi AWS Cloud Quest: Cloud Practitioner e AWS Knowledge: Cloud Essentials e mi preparo all’esame AWS Solutions Architect – Associate, esplorando come distribuire e gestire servizi backend su AWS con infrastruttura come codice, CI/CD, monitoraggio e procedure di rollback verificate."
               )
             }}
           </p>

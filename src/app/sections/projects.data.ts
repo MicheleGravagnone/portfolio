@@ -15,29 +15,29 @@ export const PROJECTS = [
     descriptionIt:
       "Assistente finanziario AI per piccole imprese: prevede la liquidità delle 13 settimane successive e verifica ogni costo ricorrente rispetto ai contratti. Il modello propone; un backend deterministico calcola ogni numero e decide cosa può essere eseguito in autonomia, cosa richiede l’approvazione del titolare e cosa non è consentito.",
     notes:
-      "I built the FastAPI backend: a 91-day cash forecast from a real bank statement (backtest error 3%), a policy engine with 3 approval lanes for the owner's rules, a deterministic formula engine, and a grounding layer that re-checks the agent's evidence against real tool results before the backend sets the final label. With a live open-weights LLM (Qwen3-8B, vLLM on Red Hat OpenShift AI) it delivered 15/15 correct cost-dispute verdicts; if the agent fails, a scripted investigation reaches the same result. Includes a SHA-256 hash-chained activity log, idempotency keys, in-memory and PostgreSQL storage, and 554 tests with two end-to-end release gates. Payments and letters are simulated.",
+      "I built the FastAPI backend: a 91-day cash forecast from a real bank statement (backtest error 3%), a policy engine with 3 approval lanes for the owner's rules, a deterministic formula engine, and a grounding layer that re-checks the agent's evidence against real tool results before the backend sets the final label. With a live open-weights LLM (Qwen3-8B, vLLM on Red Hat OpenShift AI, deployed by a teammate) the backend rejects agent answers its evidence checks cannot support and falls back to its own scripted investigation, which reaches the correct result. Includes a SHA-256 hash-chained activity log, idempotency keys, in-memory and PostgreSQL storage, and 554 tests with two end-to-end release gates. Payments and letters are simulated.",
     notesIt:
-      "Ho realizzato il backend FastAPI: previsione di liquidità a 91 giorni da un estratto conto reale (errore di backtest del 3%), un motore di regole con 3 livelli di approvazione per i limiti del titolare, un motore di calcolo deterministico e un livello di verifica che confronta le prove dell’agente con i risultati reali degli strumenti prima che sia il backend a stabilire l’esito. Con un LLM open-weights in esecuzione (Qwen3-8B, vLLM su Red Hat OpenShift AI) ha prodotto 15/15 verdetti corretti sulle contestazioni di costo; se l’agente fallisce, un’indagine con passi prestabiliti raggiunge lo stesso risultato. Include un registro attività con catena di hash SHA-256, chiavi di idempotenza, archiviazione in memoria e PostgreSQL e 554 test con due verifiche end-to-end di rilascio. Pagamenti e lettere sono simulati.",
+      "Ho realizzato il backend FastAPI: previsione di liquidità a 91 giorni da un estratto conto reale (errore di backtest del 3%), un motore di regole con 3 livelli di approvazione per i limiti del titolare, un motore di calcolo deterministico e un livello di verifica che confronta le prove dell’agente con i risultati reali degli strumenti prima che sia il backend a stabilire l’esito. Con un LLM open-weights in esecuzione (Qwen3-8B, vLLM su Red Hat OpenShift AI, distribuito da un collega) il backend scarta le risposte dell’agente che le sue verifiche non supportano e passa a un’indagine con passi prestabiliti, che raggiunge il risultato corretto. Include un registro attività con catena di hash SHA-256, chiavi di idempotenza, archiviazione in memoria e PostgreSQL e 554 test con due verifiche end-to-end di rilascio. Pagamenti e lettere sono simulati.",
   },
   {
     number: "02",
     slug: "wildlife-monitoring",
     art: "wildlife",
     category: "backend",
-    title: "Wildlife Monitor",
-    context: "Research workshop",
-    contextIt: "Workshop di ricerca",
+    title: "Trop – Wildlife Monitor",
+    context: "Research Based Workshop · 2026/27 · team project",
+    contextIt: "Research Based Workshop · 2026/27 · progetto di gruppo",
     status: "In development",
     statusIt: "In sviluppo",
-    tech: "NestJS / TypeScript / PostgreSQL / Prisma / Docker Compose / GitHub Actions",
+    tech: "NestJS / TypeScript / PostgreSQL / Prisma / RabbitMQ / Python / React / Cloud Storage / Docker Compose / Terraform / Google Cloud / GitHub Actions / Prometheus / Grafana",
     description:
       "An API for wildlife observations in parks around Łódź. Physical sensors, fixed deployments and detections are modelled separately, so moving a device never rewrites observation history.",
     descriptionIt:
       "API per le osservazioni della fauna nei parchi di Łódź. Sensori fisici, installazioni e rilevamenti sono modellati separatamente: spostare un dispositivo non modifica la storia delle osservazioni.",
     notes:
-      "Modelled 3 immutable entities (sensors, deployments, detections) with UUID/UTC validation. Implemented 9 REST endpoints (within an 11-route, role-scoped API contract) with strict DTO whitelisting, Swagger documentation, versioned migrations and Vitest unit tests. PostgreSQL end-to-end tests run in GitHub Actions. Ingestion is idempotent to handle conflicting sensor uploads. Planned next: RabbitMQ between the backend and AI inference service to decouple uploads from asynchronous classification. Authentication and public response filtering also remain planned.",
+      "Modelled 3 immutable entities (sensors, deployments, detections). The API exposes 23 implemented REST operations, including a Server-Sent Events stream, with strict DTO whitelisting, Swagger documentation, versioned migrations, session login and service-token guards. Captures flow through RabbitMQ (2 quorum queues, a dead-letter exchange and DLQ) to a Python SpeciesNet worker, first built by a teammate. Production runs on Google Cloud, provisioned with Terraform: a VM with no public IP behind an HTTPS load balancer, 7 secrets in Secret Manager and private buckets. CI builds and publishes 4 images to GHCR, with Prometheus, Loki and Grafana for observability and login rate limiting at the edge.",
     notesIt:
-      "Modellate 3 entità immutabili (sensori, installazioni, rilevamenti) con validazione UUID/UTC. Implementati 9 endpoint REST (nell’ambito di un contratto API a 11 route con ruoli) con whitelist rigorosa dei DTO, documentazione Swagger, migrazioni versionate e test unitari Vitest. I test end-to-end con PostgreSQL vengono eseguiti in GitHub Actions. L’ingestione è idempotente per gestire upload dei sensori in conflitto. Prossimo passo previsto: RabbitMQ tra backend e servizio di inferenza AI per separare gli upload dalla classificazione asincrona. Anche autenticazione e filtri delle risposte pubbliche restano pianificati.",
+      "Modellate 3 entità immutabili (sensori, installazioni, rilevamenti). L’API espone 23 operazioni REST implementate, tra cui uno stream Server-Sent Events, con whitelist rigorosa dei DTO, documentazione Swagger, migrazioni versionate, login con sessione e guardie con token di servizio. Le acquisizioni passano da RabbitMQ (2 code quorum, un dead-letter exchange e una DLQ) a un worker Python con SpeciesNet, realizzato inizialmente da un collega. La produzione gira su Google Cloud, creata con Terraform: una VM senza IP pubblico dietro un load balancer HTTPS, 7 segreti in Secret Manager e bucket privati. La CI costruisce e pubblica 4 immagini su GHCR; Prometheus, Loki e Grafana servono per l’osservabilità e il login ha un limite di richieste al bordo.",
   },
   {
     number: "03",
